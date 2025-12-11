@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♥ Surpresa ♥</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Arial", sans-serif;
+        background: radial-gradient(circle at top, #1b1b2f, #0a0a14);
+        color: #f0f0f7;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+        background: rgba(30, 30, 50, 0.7); /* Fundo sutil para o container */
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(120, 100, 255, 0.3);
+        backdrop-filter: blur(5px);
+        width: 90%;
+        max-width: 400px;
+    }
+
+    h2 {
+        font-size: 28px;
+        margin-bottom: 30px;
+        color: #c9b6ff; /* Cor de destaque roxa */
+        letter-spacing: 1px;
+        text-shadow: 0 0 8px rgba(120, 100, 255, 0.4);
+    }
+
+    /* Campos de PIN */
+    .pin-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px; /* Espaçamento entre as caixas */
+        margin-bottom: 30px;
+    }
+
+    .pin-box {
+        width: 50px;
+        height: 60px;
+        font-size: 32px;
+        text-align: center;
+        border: 2px solid #5a4b9d; /* Borda roxa escura */
+        border-radius: 10px;
+        background: #0a0a14;
+        color: #c9b6ff;
+        caret-color: #c9b6ff; /* Cor do cursor */
+        box-shadow: 0 0 10px rgba(120, 100, 255, 0.2);
+        transition: all 0.2s ease;
+    }
+
+    .pin-box:focus {
+        outline: none;
+        border-color: #c9b6ff;
+        box-shadow: 0 0 15px rgba(201, 182, 255, 0.6);
+    }
+
+    /* Botão "Entrar" - Estilo do botão "Tocar Música" */
+    #enter-btn {
+        background: linear-gradient(135deg, #6a54d6, #8265ff);
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 14px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.25s;
+        font-weight: bold;
+        box-shadow: 0 0 15px rgba(122, 96, 255, 0.5);
+        margin-top: 15px;
+    }
+
+    #enter-btn:hover {
+        background: linear-gradient(135deg, #7b66ff, #9b82ff);
+        transform: scale(1.03);
+    }
+
+    /* Dica */
+    .hint {
+        margin-top: 25px;
+        font-size: 14px;
+        color: #cfcfe6;
+        opacity: 0.8;
+    }
+
+    .error-message {
+        color: #ff6b6b;
+        margin-top: 15px;
+        font-weight: bold;
+        animation: shake 0.5s;
+    }
+
+    /* Animação para erro */
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Digite a senha 💜</h2>
+
+    <div class="pin-container">
+        <input class="pin-box" maxlength="1" id="d1" autofocus>
+        <input class="pin-box" maxlength="1" id="d2">
+        <input class="pin-box" maxlength="1" id="d3">
+        <input class="pin-box" maxlength="1" id="d4">
+    </div>
+
+    <button id="enter-btn">Entrar</button>
+
+    <div class="hint">Dica: <b>hoje</b></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const inputs = [
+        document.getElementById('d1'),
+        document.getElementById('d2'),
+        document.getElementById('d3'),
+        document.getElementById('d4')
+    ];
+    const enterBtn = document.getElementById('enter-btn');
+    const container = document.querySelector('.container');
+    
+    // --- 🔑 CONFIGURAÇÃO DA SENHA E DESTINO ---
+    const SECRET_PIN = "1112"; 
+    const TARGET_URL = "./pages/home.html";
+
+    // 1. Lógica de Foco Automático
+    inputs.forEach((input, index) => {
+        input.addEventListener('input', (e) => {
+            const value = e.target.value;
+            // Se um dígito foi digitado e não é o último campo, move o foco
+            if (value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+
+        // Lógica de Backspace
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && e.target.value === '' && index > 0) {
+                inputs[index - 1].focus();
+            }
+        });
+    });
+
+    // 2. Lógica de Verificação de PIN
+    enterBtn.addEventListener('click', checkPin);
+
+    // Permitir Enter para verificar
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            checkPin();
+        }
+    });
+    
+    function checkPin() {
+        const pin = inputs.map(input => input.value).join('');
+        const existingError = document.querySelector('.error-message');
+        
+        // Remove erro anterior
+        if (existingError) {
+            existingError.remove();
+        }
+
+        if (pin === SECRET_PIN) {
+            // Sucesso: Redireciona
+            alert("te amo :)");
+            
+            setTimeout(() => {
+                window.location.href = TARGET_URL; // Usa o caminho mais seguro
+            }, 500);
+        } else {
+            // Falha: Limpa os campos e mostra erro
+            inputs.forEach(input => {
+                input.value = '';
+            });
+            inputs[0].focus();
+
+            const errorMessage = document.createElement('div');
+            errorMessage.className = 'error-message';
+            errorMessage.innerText = "PIN incorreto. Tente novamente.";
+            container.appendChild(errorMessage);
+        }
+    }
+});
+</script>
+</body>
+</html>

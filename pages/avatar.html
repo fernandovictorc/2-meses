@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>uhmm...</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --fundo: rgba(14,20,26,.85);
+    --borda: rgba(255,255,255,.15);
+    --texto: #f0f4f8;
+    --acento: #6cb6ff;
+    --acento-hover: #8ac0ff;
+}
+body{
+    font-family:'Poppins',sans-serif;
+    font-weight:300;
+    background: var(--fundo) url('../assets/img/avatarimg/fundoavatar.jpg') center/cover no-repeat fixed;
+    color: var(--texto);
+    margin:0; 
+    padding:40px 20px;
+    text-align:center;
+    overflow-x:hidden;
+}
+body::before{
+    content:'';
+    position:fixed;
+    top:0;left:0;
+    right:0;
+    bottom:0;
+    background:rgba(0,0,0,.2);
+    z-index:-1;
+}
+h1{
+    color:var(--acento); 
+    font-size:36px; 
+    margin-bottom:15px; 
+    font-weight:700; 
+    letter-spacing:1.5px;
+    text-shadow:0 0 10px rgba(108,182,255,.5);
+}
+.subtitle{font-size:19px;
+    font-weight:500;
+    margin-bottom:40px;
+    color:var(--texto);}
+p{font-size:17px;
+    max-width:700px;
+    margin:0 auto 20px;
+    line-height:1.7;
+    font-weight:300;}
+.card{
+    background:var(--fundo);
+    border:1px solid var(--borda);
+    padding:30px;
+    border-radius:18px;
+    margin:35px auto;
+    max-width:700px;
+    backdrop-filter:blur(8px);
+    transition:box-shadow .3s;
+}
+.card:hover{box-shadow:0 0 25px rgba(108,182,255,.2);}
+button{
+    background:var(--acento);
+    color:black;
+    border:none;
+    padding:14px 25px;
+    margin-top:15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:700;transition:.2s;
+    box-shadow:0 4px 15px rgba(0,0,0,.3);
+}
+button:hover{
+    transform:scale(1.05);
+    background:var(--acento-hover);
+    box-shadow:0 4px 20px rgba(108,182,255,.4);
+}
+#quote{
+    font-size:21px;
+    margin-top:25px;
+    color:var(--acento);
+    font-weight:500;
+    min-height:50px;
+    opacity:0;
+    transition:
+    opacity .5s;text-shadow:0 0 5px rgba(108,182,255,.3);
+}
+.sticker{
+    position:absolute;
+    width:180px;
+    max-width:30vw;
+    user-select:none;
+    pointer-events:none;
+    opacity:.9;
+    filter:drop-shadow(0 0 5px rgba(0,0,0,.7));
+}
+.float{animation:float 3.6s ease-in-out infinite;}
+@keyframes float{0%{transform:translateY(0) rotate(1deg);}50%{transform:translateY(-12px) rotate(-1deg);}100%{transform:translateY(0) rotate(1deg);}}
+@media(max-width:768px){
+    body{padding:20px 10px;}h1{font-size:28px;}
+    .sticker{width:120px;max-width:35vw;}.card{margin:20px auto;}
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>continue fazendo meus dias especiais</h1>
+    <p class="subtitle">Encontrei a harmonia perfeita com você</p>
+</header>
+<main>
+    <div class="card">
+    <p>Tem algo em você que faz tudo ficar mais especial. Qualquer série fica mais legal, qualquer vídeo mais engraçado, qualquer momento mais leve — simplesmente porque é contigo.</p>
+    </div>
+    <div class="card">
+    <p>Clique no botão abaixo para lembrar o porquê eu amo dividir o mundo com você:</p>
+    <button onclick="showMessage()">Revelar a Mensagem</button>
+    <div id="quote">Clique no botão acima!</div>
+    </div>
+</main>
+
+<img src="../assets/img/avatarimg/aangasadelta-removebg-preview.png" class="sticker float" style="top:40px;left:10px;">
+<img src="../assets/img/avatarimg/avatars!.png" class="sticker float" style="top:340px;right:130px;animation-delay:1.5s;">
+<img src="../assets/img/avatarimg/sokka.png" class="sticker" style="bottom:0;left:50px;width: 250px;">
+<img src="../assets/img/avatarimg/avatarbichao (1).png" class="sticker" style="bottom:330px;right:40px;">
+
+<script>
+const frases = [
+    "Ver qualquer coisa ao seu lado sempre parece melhor do que ver sozinho.",
+    "Eu adoro quando a gente deita pra assistir algo e o tempo simplesmente passa.",
+    "Você faz até as coisas mais simples parecerem especiais.",
+    "Compartilhar séries com você virou meu passatempo preferido.",
+    "É incrível como tudo fica mais divertido quando é ao teu lado.",
+    "Eu sempre penso: 'isso aqui ela iria amar ver comigo'.",
+    "Você é a minha companhia favorita pra qualquer coisa.",
+    "Nunca quero ir embora quando to do seu lado."
+];
+
+let ultimaMensagem = -1;
+
+function showMessage() {
+    const q = document.getElementById("quote");
+    q.style.opacity = 0;
+    q.innerText = "Carregando a mensagem...";
+    
+    setTimeout(() => {
+        let indice;
+        do {
+            indice = Math.floor(Math.random() * frases.length);
+        } while(indice === ultimaMensagem); 
+        
+        ultimaMensagem = indice;
+        q.innerText = frases[indice];
+        q.style.opacity = 1;
+    }, 300);
+}
+</script>
+</body>
+</html>

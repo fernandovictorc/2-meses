@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>sabia q vc e linda?</title>
+
+<!-- GSAP + ScrollTrigger + ScrollTo -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    background:#05040d;
+    font-family: Arial, sans-serif;
+    color:#cfcff1;
+    overflow-x:hidden;
+
+    background: url("../assets/img/fnafimg/fnafundo.jpg") no-repeat center top;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* CAMADA ESCURA */
+body::before{
+    content:"";
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.55);
+    backdrop-filter: blur(2px);
+    z-index:-1;
+    pointer-events:none;
+}
+
+/* TEXTOS ANIMADOS */
+.moving-text{
+    font-size:10vw;
+    font-weight:900;
+    text-transform:uppercase;
+    opacity:0.15;
+    letter-spacing:3px;
+    position:relative;
+    margin:100px 0;
+    text-align:center;
+    user-select:none;
+}
+
+/* Container para o conteúdo */
+.content-box{
+    max-width:800px;
+    margin:auto;
+    padding:40px 20px;
+    margin-top:120px;
+    background:rgba(11,10,24,0.82);
+    border:1px solid #2d2a4a;
+    border-radius:20px;
+    box-shadow:0 0 15px #1a1730;
+    text-align:center;
+    backdrop-filter: blur(3px);
+}
+
+.content-box p{
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+/* Imagem principal */
+.cosplay-img{
+    width:80%;
+    max-width:350px;
+    margin-top:25px;
+    border-radius:12px;
+    border:2px solid #3a3661;
+    box-shadow:0 0 12px #221d44;
+}
+
+/* BOTÃO VOLTAR */
+#back{
+    margin-top:80px;
+    margin-bottom:60px;
+    font-size:20px;
+    text-align:center;
+    cursor:pointer;
+    color:#8b82ff;
+    text-decoration:underline;
+}
+
+/* Stickers */
+.sticker{
+    position:absolute;
+    width:200px;
+    pointer-events:none;
+    user-select:none;
+    opacity:0.9;
+    filter: drop-shadow(0 0 5px #000);
+}
+
+.float{
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform:translateY(0px); }
+    50% { transform:translateY(-8px); }
+    100% { transform:translateY(0px); }
+}
+
+/* —— RESPONSIVO CELULAR —— */
+@media (max-width: 768px){
+
+    .moving-text{
+        font-size:18vw;
+        margin:60px 0;
+    }
+
+    .content-box{
+        padding:25px 15px;
+        margin-top:80px;
+        width:90%;
+    }
+
+    .content-box p{
+        font-size:18px;
+    }
+
+    .cosplay-img{
+        width:90%;
+        max-width:260px;
+    }
+
+    #back{
+        font-size:18px;
+        margin-top:60px;
+        margin-bottom:40px;
+    }
+
+    .sticker{
+        width:60px;
+        opacity:0.9;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="moving-text text0">EU AMO</div>
+<div class="moving-text text1">COMPARTILHAR</div>
+<div class="moving-text text2">MOMENTOS</div>
+<div class="moving-text text3">COM VOCÊ</div>
+
+<div class="content-box">
+    <p>Fazer nosso cosplay juntos foi um dos momentos mais divertidos e especiais que vivi.</p>
+    <p>Ver que você realmente gosta de fazer essas besteiras comigo, rindo, escolhendo as roupas...</p>
+    <p>Eu simplesmente amo compartilhar essas coisas contigo. É bom ver como o processo com você é tão bom quanto o resultado.</p>
+    <p>Tudo com você fica mais leve, mais engraçado, mais único.</p>
+    <p>Eu quero viver muito mais momentos assim.</p>
+
+    <img src="../assets/img/fotos nossa/puppet cosplay.jpeg" class="cosplay-img" alt="Nosso cosplay">
+</div>
+
+<div id="back">VOLTAR AO TOPO</div>
+
+<img src="../assets/img/fnafimg/puppetpresente.png" class="sticker float" style="top:40px; left:20px;width:300px;">
+<img src="../assets/img/fnafimg/fnafbonniefofo.png" class="sticker" style="top:470px; right:25px;">
+<img src="../assets/img/fnafimg/fnafbonnie.png" class="sticker float" style="top:1050px; left:40px;width: 280px;">
+<img src="../assets/img/fnafimg/fnafbolin.png" class="sticker" style="top:1420px; left:1100px;width: 200px;">
+
+<script>
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+gsap.to('.text0',{
+  x:'20%',
+  rotate:10,
+  duration:0.85,
+  scrollTrigger:{
+    trigger:'.text0',
+    scrub:true,
+    start:'top 20%'
+  }
+});
+
+gsap.to('.text2',{
+  x:'20%',
+  rotate:10,
+  duration:0.85,
+  scrollTrigger:{
+    trigger:'.text2',
+    scrub:true,
+    start:'top 40%'
+  }
+});
+
+gsap.to('.text1',{
+  x:'-20%',
+  rotate:-10,
+  duration:0.85,
+  scrollTrigger:{
+    trigger:'.text1',
+    scrub:true,
+    start:'top 30%'
+  }
+});
+
+gsap.to('.text3',{
+  x:'-20%',
+  rotate:-10,
+  duration:0.85,
+  scrollTrigger:{
+    trigger:'.text3',
+    scrub:true,
+    start:'top 40%'
+  }
+});
+
+document.querySelector('#back').addEventListener('click', ()=>{
+  gsap.to(window, {duration: 1, scrollTo: 0});
+});
+</script>
+
+</body>
+</html>

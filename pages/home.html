@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>supresinhaa</title>
+
+<style>
+/* PLAYER MULTIMÍDIA E CD */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cd-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 45%, #e9e9f1 5%, #1f1f3a 15%, #5a4b9d 25%, #1f1f3a 50%);
+  border: 2px solid #5a4b9d;
+  box-shadow: 0 0 10px rgba(122, 96, 255, 0.5);
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 15px;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.cd-icon.playing {
+  animation: spin 3s linear infinite;
+  opacity: 1;
+}
+
+#seekBar {
+  width: 100%;
+  margin: 10px 0;
+  appearance: none;
+  height: 6px;
+  background: #3a3a5a;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#seekBar::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #9b82ff;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(155,130,255,0.7);
+}
+
+.time-display {
+  font-size: 12px;
+  color: #cfcfe6;
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.media-player {
+  margin: 20px auto;
+  padding: 15px 25px;
+  border-radius: 18px;
+  background-color: #1f1f3a;
+  box-shadow: 0 0 15px rgba(122, 96, 255, 0.1);
+  max-width: 450px;
+  position: relative; 
+  z-index: 10;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* CORPO DA PÁGINA */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background:#0a0a14;
+  color:#ddd;
+  overflow-x:hidden;
+}
+
+.container {
+  max-width:900px;
+  margin:auto;
+  padding:25px;
+  text-align:center;
+}
+
+h2 {
+  font-size:28px;
+  margin-top:15px;
+  color:#c9b6ff;
+  letter-spacing:1px;
+  text-shadow:0 0 6px #352b88;
+  position: relative;
+  z-index: 5;
+}
+
+p {
+  position: relative; 
+  z-index: 5;
+  margin-bottom:25px;
+  color:#aaa;
+}
+
+.music-btn {
+  background:#6b59d3;
+  color:white;
+  padding:12px 22px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.25s;
+  box-shadow:0 0 8px #1f1849;
+}
+
+.music-btn:hover {
+  background:#7b69e6;
+}
+
+/* GRID DE CARDS */
+.grid {
+  margin-top:35px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:22px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  width:250px;
+  height:400px;
+  border-radius:18px;
+  overflow:hidden;
+  position:relative;
+  background:#111;
+  box-shadow:0 0 10px #000;
+  cursor:pointer;
+  transition:0.25s;
+  background-size:cover;
+  background-position:center;
+}
+
+.card:hover {
+  transform:scale(1.04);
+  box-shadow:0 0 18px #4438aa;
+  z-index: 999;
+}
+
+.card-title {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  padding:15px 0;
+  font-size:20px;
+  font-weight:bold;
+  text-shadow:0 0 6px black;
+  background:linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0));
+  color:#e7e2ff;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>Feliz 2 meses 💜</h2>
+<p>Fiz isso pra mostrar o quanto eu te amo</p>
+
+<!-- PLAYER -->
+<div class="media-player">
+  <div class="controls-row">
+    <div id="cdIcon" class="cd-icon"></div>
+    <button id="musicBtn" class="music-btn">Tocar Música 🎵</button>
+  </div>
+
+  <input type="range" id="seekBar" value="0" min="0" max="100">
+
+  <div class="time-display">
+    <span id="currentTimeDisplay">0:00</span>
+    <span id="durationDisplay">0:00</span>
+  </div>
+
+  <audio id="music" src="../assets/music/Dreamgirl - Teenage Blue.mp3"></audio>
+</div>
+
+<!-- CARDS -->
+<div class="grid">
+
+  <div class="card" onclick="location.href='hollow-knight.html'" 
+      style="background-image:url('../assets/img/hollowknightimg/hkcard.jpg');">
+    <div class="card-title">Quanto tempo...</div>
+  </div>
+
+  <div class="card" onclick="location.href='avatar.html'" 
+      style="background-image:url('../assets/img/avatarimg/gatinhoavatar.jpg');">
+    <div class="card-title">O que será que tem na minha cabeça?</div>
+  </div>
+
+  <div class="card" onclick="location.href='fnaf-cosplay.html'" 
+      style="background-image:url('../assets/img/fnafimg/baixados (5).jpg');">
+    <div class="card-title">Tem coisas que quero te mostrar :></div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const cdIcon = document.getElementById("cdIcon");
+const seekBar = document.getElementById("seekBar"); 
+const currentTimeDisplay = document.getElementById("currentTimeDisplay"); 
+const durationDisplay = document.getElementById("durationDisplay"); 
+
+function formatTime(seconds){
+  const minutes = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+}
+
+musicBtn.addEventListener("click", () => {
+  if(music.paused){
+    music.play();
+    musicBtn.textContent = "Pausar Música ❚❚";
+    cdIcon.classList.add("playing");
+  } else {
+    music.pause();
+    musicBtn.textContent = "Tocar Música 🎵";
+    cdIcon.classList.remove("playing");
+  }
+});
+
+music.addEventListener('loadedmetadata', () => {
+  seekBar.max = music.duration;
+  durationDisplay.textContent = formatTime(music.duration);
+});
+
+music.addEventListener('timeupdate', () => {
+  seekBar.value = music.currentTime;
+  currentTimeDisplay.textContent = formatTime(music.currentTime);
+});
+
+seekBar.addEventListener('input', () => {
+  music.currentTime = seekBar.value;
+});
+
+music.addEventListener('ended', () => {
+  musicBtn.textContent = "Tocar Música 🎵";
+  cdIcon.classList.remove("playing");
+  music.currentTime = 0;
+  seekBar.value = 0;
+});
+</script>
+
+</body>
+</html>

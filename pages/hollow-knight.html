@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Tempo Juntos 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    padding:0;
+    font-family: 'Poppins', sans-serif;
+    color:#f0f0f0;
+    text-align:center;
+
+    background: url('../assets/img/hollowknightimg/hkfundo.jpg') center/cover no-repeat fixed;
+
+    overflow-x:hidden;
+    position: relative;
+}
+
+/* Overlay escuro */
+.overlay {
+    position: fixed;
+    inset:0;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(2px);
+    z-index:0;
+}
+
+/* TÍTULO */
+h1 {
+    margin-top:40px;
+    font-size:36px;
+    font-weight:600;
+    text-shadow:0 0 12px rgba(0,0,0,0.6);
+    position: relative;
+    z-index:2;
+}
+
+/* --- CARD PRINCIPAL --- */
+.card {
+    background: rgba(25,25,30,0.55);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding:30px;
+    border-radius:20px;
+    max-width:750px;
+    margin:30px auto;
+    box-shadow:0 0 25px rgba(0,0,0,0.6);
+    position: relative;
+    z-index:2;
+}
+
+.card p {
+    font-size:18px;
+    line-height:1.6;
+    color:#e0e0e0;
+    margin-bottom:15px;
+}
+
+/* --- TIMER --- */
+.timer {
+    font-size:22px;
+    margin-top:20px;
+    font-weight:600;
+    text-shadow:0 0 6px rgba(0,0,0,0.7);
+    background: rgba(0,0,0,0.3);
+    padding:10px 15px;
+    border-radius:12px;
+    display:inline-block;
+}
+
+/* --- STICKERS --- */
+.sticker {
+    position:absolute;
+    width:180px;
+    opacity:.9;
+    user-select:none;
+    pointer-events:none;
+    z-index:2;
+}
+
+.float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100%{ transform:translateY(0) rotate(0deg);}
+    50%{ transform:translateY(-10px) rotate(3deg);}
+}
+
+/* --- VÍDEO --- */
+.video-box {
+    position: absolute;
+    left: 20px;
+    top: 190px;
+    width: 220px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:0 0 20px rgba(0,0,0,0.7);
+    z-index:2;
+}
+
+.video-box video {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:14px;
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 700px){
+    h1 { font-size:28px; margin-top:25px;}
+    .card { margin:15px; padding:20px;}
+    .timer { font-size:18px;}
+    .sticker { width:120px !important; }
+    .video-box { width:150px; left:10px; bottom:10px;}
+}
+</style>
+</head>
+
+<body>
+<!-- Overlay -->
+<div class="overlay"></div>
+
+<h1>Nosso Tempinho Juntos 💜</h1>
+
+<div class="card">
+    <p>Cada momento contigo parece tirado de um mundo especial — calmo, bonito e cheio de significado.</p>
+    <p>Assim como em Hollow Knight, a jornada importa… e a minha jornada favorita é contigo.</p>
+    <div class="timer" id="timer"></div>
+</div>
+
+<img src="../assets/img/hollowknightimg/hkparabens.png" class="sticker float" style="top:40px; left:130px;">
+<img src="../assets/img/hollowknightimg/hkbanco.png" class="sticker" style="top:165px; left:900px; width:550px;">
+<img src="../assets/img/hollowknightimg/hkflor.png" class="sticker float" style="top:330px; right:140px;">
+
+<div class="video-box">
+    <video src="../assets/video/sherma.mp4" autoplay loop muted playsinline></video>
+</div>
+
+<script>
+// Contador de dias
+const inicio = new Date("2023-06-01T00:00:00");
+const timer = document.getElementById("timer");
+
+function atualizar(){
+    const diff = new Date() - inicio;
+    const dias = Math.floor(diff / 86400000);
+    const horas = Math.floor(diff / 3600000 % 24);
+    const min = Math.floor(diff / 60000 % 60);
+    const seg = Math.floor(diff / 1000 % 60);
+
+    timer.innerHTML =
+    `Estamos juntos há <br>
+    <strong>${dias}</strong> dias,
+    <strong>${horas}</strong> horas,
+    <strong>${min}</strong> min e
+    <strong>${seg}</strong> s.`;
+}
+
+atualizar();
+setInterval(atualizar, 1000);
+</script>
+
+</body>
+</html>
